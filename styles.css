@@ -52,7 +52,7 @@ button{cursor:pointer}
 .menu-card .card-description{font:400 18px/24px "PT Sans",sans-serif;margin:0}
 .round-arrow{border:0;background:transparent;color:var(--rust);width:48px;height:48px;flex:0 0 48px;padding:0;transition:transform .2s}
 .round-arrow:hover{transform:scale(1.12)}
-.round-arrow svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:1.6}
+.round-arrow svg{width:48px;height:48px;fill:none;stroke:currentColor;stroke-width:3}
 .gallery-desktop{position:relative;width:86.15%;height:870px;margin:222px auto 0}
 .gallery-heading{width:949px}
 .gallery-heading p{margin-top:20px}
@@ -85,7 +85,7 @@ button{cursor:pointer}
 .review-stack{display:flex;flex-direction:column;gap:23px}
 .review-card{background:var(--brown);color:var(--paper);border-radius:54px;display:flex;align-items:center;gap:30px}
 .compact-review{height:242px;padding:30px}
-.compact-review img{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover}
+.compact-review img{width:96px;height:96px;flex:0 0 96px;border-radius:50%;object-fit:cover;object-position:center 24%}
 .review-card p{font:400 18px/28px "PT Sans",sans-serif;margin:0 0 10px}
 .review-card b{font:700 18px/28px "PT Sans",sans-serif}
 .featured-review{height:507px;border-radius:84px;padding:74px 60px;align-items:flex-end}
@@ -131,7 +131,7 @@ button{cursor:pointer}
 .social-links a:last-child svg{fill:none;stroke-width:1.8}
 .footer-content .copyright{font-size:20px}
 .back-to-top{position:absolute;right:6.2%;top:56px;width:96px;height:96px}
-.back-to-top svg{width:100%;height:100%;fill:none;stroke:var(--surface);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.back-to-top svg{width:100%;height:100%;fill:none;stroke:var(--surface);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .back-to-top:hover svg{transform:translateY(-4px)}
 .mobile-site{display:none}
 .modal-backdrop{position:fixed;inset:0;background:#20150fd9;z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
@@ -275,7 +275,7 @@ button{cursor:pointer}
  .mobile-reviews{padding-top:100px}
  .mobile-review-list{display:flex;flex-direction:column;gap:16px;margin-top:22px}
  .mobile-review-list article{background:var(--brown);color:var(--paper);border-radius:26px;padding:22px 18px;display:flex;align-items:flex-start;gap:14px}
- .mobile-review-list img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover}
+ .mobile-review-list img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;object-position:center 24%}
  .mobile-review-list p{font:400 15px/22px "PT Sans",sans-serif;margin:0 0 10px}
  .mobile-review-list b{font:700 14px/20px "PT Sans",sans-serif}
  .mobile-review-list small{display:block;color:var(--muted);font-size:12px}
