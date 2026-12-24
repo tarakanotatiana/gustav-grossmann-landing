@@ -139,6 +139,23 @@
   renderCarousel();
   startCarouselAutoplay();
 
+  // Mobile menu carousel: one menu item per slide, independent from desktop carousel.
+  const mobileMenuTrack = $('.mobile-menu-track');
+  const mobileMenuWindow = $('.mobile-menu-window');
+  let mobileMenuIndex = 0;
+  const mobileMenuCards = mobileMenuTrack ? $('.mobile-menu-card', mobileMenuTrack) : [];
+  const renderMobileMenu = () => {
+    if (!mobileMenuTrack || !mobileMenuWindow || !mobileMenuCards.length) return;
+    mobileMenuIndex = Math.max(0, Math.min(mobileMenuIndex, mobileMenuCards.length - 1));
+    mobileMenuTrack.style.transform = 'translateX(' + (-mobileMenuIndex * mobileMenuWindow.clientWidth) + 'px)';
+    $('.mobile-menu-prev')?.toggleAttribute('disabled', mobileMenuIndex === 0);
+    $('.mobile-menu-next')?.toggleAttribute('disabled', mobileMenuIndex === mobileMenuCards.length - 1);
+  };
+  $('.mobile-menu-prev')?.addEventListener('click', () => { mobileMenuIndex--; renderMobileMenu(); });
+  $('.mobile-menu-next')?.addEventListener('click', () => { mobileMenuIndex++; renderMobileMenu(); });
+  window.addEventListener('resize', renderMobileMenu);
+  renderMobileMenu();
+
   // Gallery lightbox.
   const lightbox = $('#lightbox');
   const lightboxImage = $('img', lightbox || document);
