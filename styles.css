@@ -516,3 +516,11 @@ body.modal-open{overflow:hidden}
  html{scroll-behavior:smooth}
  .mobile-section[id]{scroll-margin-top:16px}
 }
+
+/* Mobile contact icons: reuse desktop SVGs at the specified 36×36 size. */
+@media(max-width:700px){
+ .mobile-contact-card .contact-line{display:flex;align-items:center;gap:10px;margin:9px 0;font:400 15px/22px "PT Sans",sans-serif;white-space:normal}
+ .mobile-contact-card .contact-line svg{width:36px;height:36px;flex:0 0 36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+ .mobile-contact-card .contact-line a,.mobile-contact-card .contact-line span{display:block;min-width:0;margin:0;color:var(--surface);font:400 15px/22px "PT Sans",sans-serif;text-decoration:none;overflow-wrap:anywhere}
+ .mobile-contact-card .contact-line a:hover,.mobile-contact-card .contact-line a:focus-visible{color:var(--mustard)}
+}
