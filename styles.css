@@ -637,8 +637,8 @@ body.modal-open{overflow:hidden}
 @media (min-width:701px) and (max-width:1499px) {
   .menu-carousel{gap:2vw;min-height:0}
   .menu-window{width:78%}
-  .menu-track{gap:1.2vw}
-  .menu-card{flex-basis:calc((100% - 1.2vw)/2)}
+  .menu-track{width:100%;gap:1.2vw}
+  .menu-card{flex:0 0 calc((100% - 1.2vw)/2)}
   .menu-carousel .round-arrow{width:5vw;height:5vw;flex-basis:5vw}
   .menu-carousel .round-arrow svg{width:5vw;height:5vw}
   .gallery-grid{grid-template-columns:minmax(0,58fr) minmax(0,41fr);gap:1.2%}
