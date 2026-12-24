@@ -68,24 +68,22 @@
     }, delay);
   };
   startImageSequence($('.hero-photo'), '.hero-slide', 4200);
+  startImageSequence($('.mobile-hero-slides'), '.hero-slide', 4200);
   const historyTitles = [
     ['Кёнигсбергский марципан','Готовим вручную по традиционному рецепту'],
-    ['Традиции старой лавки','Сохраняем рецепты и мастерство'],
-    ['Вкус истории','Десерты, вдохновлённые Восточной Пруссией']
+    ['Торт «Луиза»','Нежный десерт по историческому кёнигсбергскому рецепту'],
+    ['Атмосфера старинной лавки','Погрузитесь в атмосферу начала XX века']
   ];
-  startImageSequence($('.history-photo'), '.history-slide', 5200, index => {
-    const title = $('.history-slide-title');
-    const description = $('.history-slide-description');
-    if (!title || !description) return;
-    title.style.opacity = '0';
-    description.style.opacity = '0';
+  const updateHistoryCaption = index => {
+    $('.history-slide-title').forEach(title => { title.style.opacity = '0'; });
+    $('.history-slide-description').forEach(description => { description.style.opacity = '0'; });
     window.setTimeout(() => {
-      title.textContent = historyTitles[index][0];
-      description.textContent = historyTitles[index][1];
-      title.style.opacity = '1';
-      description.style.opacity = '1';
+      $('.history-slide-title').forEach(title => { title.textContent = historyTitles[index][0]; title.style.opacity = '1'; });
+      $('.history-slide-description').forEach(description => { description.textContent = historyTitles[index][1]; description.style.opacity = '1'; });
     }, 250);
-  });
+  };
+  startImageSequence($('.history-photo'), '.history-slide', 5200, updateHistoryCaption);
+  startImageSequence($('.mobile-history-slider'), '.history-slide', 5200, updateHistoryCaption);
 
   // Product carousel: keyboard and button controls.
   const track = $('.menu-track');
