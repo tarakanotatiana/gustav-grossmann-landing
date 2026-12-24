@@ -42,10 +42,10 @@ button{cursor:pointer}
 .section-heading h2{font:600 48px/56px Lora,serif;color:var(--head);margin:0}
 .section-heading p{font:400 20px/30px "PT Sans",sans-serif;margin:20px 0 0}
 .menu-heading{width:947px}
-.menu-carousel{position:relative;margin-top:100px;height:392px;display:flex;align-items:center;justify-content:space-between}
+.menu-carousel{position:relative;margin-top:100px;height:410px;display:flex;align-items:center;justify-content:space-between}
 .menu-window{width:1264px;overflow:hidden;margin:auto}
 .menu-track{display:flex;gap:84px;transition:transform .55s cubic-bezier(.22,.7,.25,1);will-change:transform}
-.menu-card{flex:0 0 367px;height:392px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
+.menu-card{flex:0 0 367px;height:410px;padding:10px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px}
 .menu-card img{width:345px;height:230px;object-fit:cover;border-radius:16px}
 .menu-card .price{font:600 22px/28px Lora,serif;margin:0;width:100%}
 .menu-card h3{font:600 22px/28px Lora,serif;margin:0;min-height:55px}
