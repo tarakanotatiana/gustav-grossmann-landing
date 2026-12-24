@@ -70,9 +70,9 @@
   startImageSequence($('.hero-photo'), '.hero-slide', 4200);
   startImageSequence($('.mobile-hero-slides'), '.hero-slide', 4200);
   const historyTitles = [
-    ['Кёнигсбергский марципан','Готовим вручную по традиционному рецепту'],
-    ['Торт «Луиза»','Нежный десерт по историческому кёнигсбергскому рецепту'],
-    ['Атмосфера старинной лавки','Погрузитесь в атмосферу начала XX века']
+    ['Кёнигсбергский марципан','Готовим вручную по традиционному рецепту'],
+    ['Торт «Луиза»','Нежный десерт по историческому кёнигсбергскому рецепту'],
+    ['Атмосфера старинной лавки','Погрузитесь в атмосферу начала XX века']
   ];
   const updateHistoryCaption = index => {
     $$('.history-slide-title').forEach(title => { title.style.opacity = '0'; });
@@ -158,13 +158,13 @@
     if (!form.reportValidity()) return;
     const values = [...new FormData(form).entries()].map(([key, value]) => key + ': ' + value);
     const isOrder = /order/i.test(form.id) || form.id.includes('order');
-    const subject = isOrder ? 'Заказ марципана — Gustav Grossmann' : 'Бронирование — Gustav Grossmann';
-    const body = ['Заявка с сайта Gustav Grossmann', '', ...values].join('\n');
+    const subject = isOrder ? 'Заказ марципана — Gustav Grossmann' : 'Бронирование — Gustav Grossmann';
+    const body = ['Заявка с сайта Gustav Grossmann', '', ...values].join('\n');
     const href = 'mailto:alteshaus12@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     const output = $('output', form);
     if (output) {
       output.replaceChildren();
-      output.append(document.createTextNode('Заявка принята. Спасибо! Мы свяжемся с Вами для уточнения информации.'));
+      output.append(document.createTextNode('Заявка принята. Спасибо! Мы свяжемся с Вами для уточнения информации.'));
     }
   }));
 
