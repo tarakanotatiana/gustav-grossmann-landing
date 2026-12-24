@@ -13,10 +13,18 @@
       mobileNav.classList.toggle('is-open', open);
     }
   });
-  $('.mobile-anchor a').forEach(link => link.addEventListener('click', () => {
+  $('.mobile-anchor a').forEach(link => link.addEventListener('click', event => {
+    const target = document.querySelector(link.getAttribute('href'));
+    if (!target) return;
+    event.preventDefault();
     mobileNav?.classList.remove('is-open');
     if (mobileNav) mobileNav.hidden = true;
     mobileToggle?.setAttribute('aria-expanded', 'false');
+    history.replaceState(null, '', link.getAttribute('href'));
+    target.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start'
+    });
   }));
 
   // Dialogs for booking and marzipan orders.
