@@ -165,11 +165,6 @@
     if (output) {
       output.replaceChildren();
       output.append(document.createTextNode('Заявка принята. Спасибо! Мы свяжемся с Вами для уточнения информации.'));
-      const link = document.createElement('a');
-      link.href = href;
-      link.textContent = 'Открыть почту';
-      link.className = 'form-mail-link';
-      output.append(link);
     }
   }));
 
