@@ -95,13 +95,25 @@
   $('.lightbox-close')?.addEventListener('click', () => closeLightbox(lightbox));
   lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(lightbox); });
 
-  // Client-side validation feedback. This static site has no connected booking backend.
-  const formMessage = 'Форма заполнена. Для отправки заявки позвоните нам по номеру +7 (4012) 33-50-60 или напишите на alteshaus12@gmail.com.';
-  $$('form').forEach(form => form.addEventListener('submit', event => {
+  // The static GitHub Pages site has no booking API: prepare a real email instead of pretending the form was sent.
+  $('form').forEach(form => form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
+    const values = [...new FormData(form).entries()].map(([key, value]) => key + ': ' + value);
+    const isOrder = /order/i.test(form.id) || form.id.includes('order');
+    const subject = isOrder ? 'Заказ марципана — Gustav Grossmann' : 'Бронирование — Gustav Grossmann';
+    const body = ['Заявка с сайта Gustav Grossmann', '', ...values].join('\n');
+    const href = 'mailto:alteshaus12@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
     const output = $('output', form);
-    if (output) output.textContent = formMessage;
+    if (output) {
+      output.replaceChildren();
+      output.append(document.createTextNode('Заявка подготовлена. Для отправки откройте письмо и нажмите «Отправить»: '));
+      const link = document.createElement('a');
+      link.href = href;
+      link.textContent = 'Открыть почту';
+      link.className = 'form-mail-link';
+      output.append(link);
+    }
   }));
 
   // Prevent selecting a booking date/time in the past.
