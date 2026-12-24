@@ -429,3 +429,10 @@ body.modal-open{overflow:hidden}
 .mobile-history-slider .history-photo-caption h2{font:600 16px/21px Lora,serif;color:var(--surface);margin:0 0 4px}
 .mobile-history-slider .history-photo-caption p{font:600 12px/16px Lora,serif;color:var(--surface);margin:0}
 .mobile-history-slider .history-photo-caption h2,.mobile-history-slider .history-photo-caption p{transition:opacity .25s ease}
+
+/* Requested hero layout: booking CTA sits on the tagline baseline. */
+.hero-copy{position:relative}
+.hero-button{position:absolute;left:0;bottom:3.6%;margin:0}
+.hero-caption{position:absolute;right:0;bottom:3.6%;margin:0}
+@media(max-width:1499px) and (min-width:701px){.hero-caption{width:42%;bottom:3.6%}}
+@media(max-width:700px){.hero-button{position:relative;left:auto;bottom:auto;margin-top:24px}.hero-caption{position:static}}
