@@ -491,7 +491,27 @@ body.modal-open{overflow:hidden}
 }
 
 
-/* Mobile navigation: smooth anchor jumps with a small top breathing space. */
+/* Mobile navigation: centered dropdown and persistent access from every section. */
+@media(max-width:700px){
+ .mobile-site{overflow:clip}
+ .mobile-header{position:sticky;top:0;z-index:30}
+ .mobile-anchor{
+  width:calc(100% - 32px);height:auto;min-height:0;
+  margin:0 auto 12px;padding:0;
+  justify-content:center;align-items:center;align-content:center;
+  gap:8px 22px;flex-wrap:wrap;text-align:center;
+  overflow:visible;white-space:normal;
+  border-radius:12px;background:var(--surface);
+ }
+ .mobile-anchor.is-open{
+  display:flex;height:auto;min-height:0;
+  padding:14px 18px;gap:8px 22px;
+  box-shadow:0 10px 24px #3b261d1a;
+ }
+ .mobile-anchor.is-open a{padding:5px 2px;line-height:1.35}
+ .mobile-section[id]{scroll-margin-top:104px}
+}
+
 @media(max-width:700px){
  html{scroll-behavior:smooth}
  .mobile-section[id]{scroll-margin-top:16px}
