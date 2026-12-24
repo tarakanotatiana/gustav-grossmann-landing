@@ -54,6 +54,39 @@
     }
   });
 
+  // Timed hero and history image sequences.
+  const startImageSequence = (root, selector, delay, onChange) => {
+    const slides = $(selector, root);
+    if (slides.length < 2) return;
+    let index = slides.findIndex(slide => slide.classList.contains('is-active'));
+    if (index < 0) index = 0;
+    window.setInterval(() => {
+      slides[index].classList.remove('is-active');
+      index = (index + 1) % slides.length;
+      slides[index].classList.add('is-active');
+      onChange?.(index);
+    }, delay);
+  };
+  startImageSequence($('.hero-photo'), '.hero-slide', 4200);
+  const historyTitles = [
+    ['Кёнигсбергский марципан','Готовим вручную по традиционному рецепту'],
+    ['Традиции старой лавки','Сохраняем рецепты и мастерство'],
+    ['Вкус истории','Десерты, вдохновлённые Восточной Пруссией']
+  ];
+  startImageSequence($('.history-photo'), '.history-slide', 5200, index => {
+    const title = $('.history-slide-title');
+    const description = $('.history-slide-description');
+    if (!title || !description) return;
+    title.style.opacity = '0';
+    description.style.opacity = '0';
+    window.setTimeout(() => {
+      title.textContent = historyTitles[index][0];
+      description.textContent = historyTitles[index][1];
+      title.style.opacity = '1';
+      description.style.opacity = '1';
+    }, 250);
+  });
+
   // Product carousel: keyboard and button controls.
   const track = $('.menu-track');
   const menuWindow = $('.menu-window');
