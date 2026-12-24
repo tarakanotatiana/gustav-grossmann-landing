@@ -671,14 +671,17 @@ body.modal-open{overflow:hidden}
     text-align:center;
   }
   .mobile-contact-card .contact-line{
+    display:flex;
     width:100%;
-    max-width:390px;
+    max-width:none;
     height:36px;
     min-height:36px;
-    margin:0 auto 28px;
-    gap:30px;
+    margin:0 0 28px;
+    gap:20px;
     justify-content:flex-start;
+    align-items:center;
     white-space:nowrap;
+    text-align:left;
     font:400 clamp(15px,3.2vw,18px)/26px "PT Sans",sans-serif;
   }
   .mobile-contact-card .contact-line:last-child{margin-bottom:0}
