@@ -75,11 +75,11 @@
     ['Атмосфера старинной лавки','Погрузитесь в атмосферу начала XX века']
   ];
   const updateHistoryCaption = index => {
-    $('.history-slide-title').forEach(title => { title.style.opacity = '0'; });
-    $('.history-slide-description').forEach(description => { description.style.opacity = '0'; });
+    $$('.history-slide-title').forEach(title => { title.style.opacity = '0'; });
+    $$('.history-slide-description').forEach(description => { description.style.opacity = '0'; });
     window.setTimeout(() => {
-      $('.history-slide-title').forEach(title => { title.textContent = historyTitles[index][0]; title.style.opacity = '1'; });
-      $('.history-slide-description').forEach(description => { description.textContent = historyTitles[index][1]; description.style.opacity = '1'; });
+      $$('.history-slide-title').forEach(title => { title.textContent = historyTitles[index][0]; title.style.opacity = '1'; });
+      $$('.history-slide-description').forEach(description => { description.textContent = historyTitles[index][1]; description.style.opacity = '1'; });
     }, 250);
   };
   startImageSequence($('.history-photo'), '.history-slide', 5200, updateHistoryCaption);
