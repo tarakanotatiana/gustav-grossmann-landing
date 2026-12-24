@@ -7,7 +7,7 @@ button,a{-webkit-tap-highlight-color:transparent}
 a{color:inherit}
 button{cursor:pointer}
 .desktop-site{position:relative;width:100%;max-width:1904px;margin:0 auto;overflow:hidden;background:var(--paper)}
-.desktop-site:before{content:"";position:absolute;inset:120px 0 300px;z-index:0;pointer-events:none;background-image:linear-gradient(#f7f0e5b3,#f7f0e5b3),url("assets/45828cbce0c52c514af5257113b03a677146d85b.webp");background-size:auto,952px 1904px;background-repeat:repeat-y;background-position:center top;background-attachment:scroll;opacity:.38}
+.desktop-site:before{content:"";position:absolute;inset:120px 0 300px;z-index:0;pointer-events:none;background-image:linear-gradient(#f7f0e5b3,#f7f0e5b3),url("assets/45828cbce0c52c514af5257113b03a677146d85b.webp");background-size:auto,100% auto;background-repeat:repeat-y;background-position:center top;background-attachment:scroll;opacity:.38}
 .desktop-site main,.desktop-header,.desktop-footer{position:relative;z-index:1}
 .desktop-header{height:120px;padding:36px 7.35% 36px;display:flex;align-items:center;gap:0;position:absolute;top:0;left:0;right:0;z-index:20}
 .brand{width:118px;height:48px;display:block;flex:0 0 118px}
@@ -218,7 +218,7 @@ button{cursor:pointer}
  body{font-size:16px}
  .desktop-site{display:none}
  .mobile-site{display:block;width:100%;max-width:440px;margin:0 auto;overflow:hidden;background:var(--paper);position:relative}
- .mobile-site:before{content:"";position:absolute;z-index:0;inset:152px 0 0;pointer-events:none;background-image:linear-gradient(#f7f0e5b3,#f7f0e5b3),url("assets/45828cbce0c52c514af5257113b03a677146d85b.webp");background-size:auto,440px 952px;background-repeat:repeat-y;background-position:center top;opacity:.4}
+ .mobile-site:before{content:"";position:absolute;z-index:0;inset:152px 0 0;pointer-events:none;background-image:linear-gradient(#f7f0e5b3,#f7f0e5b3),url("assets/45828cbce0c52c514af5257113b03a677146d85b.webp");background-size:auto,100% auto;background-repeat:repeat-y;background-position:center top;opacity:.4}
  .mobile-site main,.mobile-header,.mobile-anchor,.mobile-footer{position:relative;z-index:1}
  .mobile-header{height:82px;padding:14px 30px;display:flex;align-items:center;justify-content:space-between;background:var(--paper)}
  .mobile-brand img{width:74px;height:40px;object-fit:contain}
