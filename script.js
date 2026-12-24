@@ -143,7 +143,7 @@
   const mobileMenuTrack = $('.mobile-menu-track');
   const mobileMenuWindow = $('.mobile-menu-window');
   let mobileMenuIndex = 0;
-  const mobileMenuCards = mobileMenuTrack ? $('.mobile-menu-card', mobileMenuTrack) : [];
+  const mobileMenuCards = mobileMenuTrack ? $$('.mobile-menu-card', mobileMenuTrack) : [];
   const renderMobileMenu = () => {
     if (!mobileMenuTrack || !mobileMenuWindow || !mobileMenuCards.length) return;
     mobileMenuIndex = Math.max(0, Math.min(mobileMenuIndex, mobileMenuCards.length - 1));
