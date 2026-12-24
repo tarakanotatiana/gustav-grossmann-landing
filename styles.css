@@ -397,8 +397,8 @@ body.modal-open{overflow:hidden}
 .review-card:hover,.contact-card:hover{background:var(--brown-hover)}
 .contact-card .contact-line a:hover,.contact-card .contact-line a:focus-visible,.contact-card .contact-hover:hover{color:var(--mustard)}
 .souvenir-grid figure{display:flex;align-items:center;justify-content:center;text-align:center}
-.souvenir-grid figure:after{opacity:1;background:linear-gradient(180deg,#160d0940 0%,#160d0980 100%)}
-.souvenir-grid figure figcaption{left:8%;right:8%;top:50%;bottom:auto;transform:translateY(-50%);opacity:1;text-align:center;font:600 24px/1.35 Lora,serif;text-shadow:0 2px 8px #0009}
+.souvenir-grid figure:after{opacity:0;background:linear-gradient(180deg,#160d0940 0%,#160d0980 100%)}
+.souvenir-grid figure figcaption{left:8%;right:8%;top:50%;bottom:auto;transform:translateY(-50%);opacity:0;text-align:center;font:600 24px/1.35 Lora,serif;text-shadow:0 2px 8px #0009}
 .souvenir-grid figure:hover figcaption{transform:translateY(-50%)}
 .mobile-footer .social-links a{border:2px solid currentColor;border-radius:50%}
 .mobile-footer .social-links svg{width:20px;height:20px}
