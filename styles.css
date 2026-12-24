@@ -309,7 +309,7 @@ button{cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-.mobile-anchor.is-open{height:auto;min-height:50px;flex-wrap:wrap;white-space:normal;padding:12px 14px;box-shadow:0 10px 24px #3b261d1a}
+.mobile-anchor.is-open{height:auto;min-height:50px;flex-wrap:wrap;white-space:normal;padding:12px 14px;box-shadow:0 10px 24px #3b261d1a;background:var(--surface)}
 .mobile-anchor.is-open a{padding:7px 4px}
 .will-reveal{opacity:0;transform:translateY(16px);transition:opacity .65s ease,transform .65s ease}
 .will-reveal.is-visible{opacity:1;transform:none}
