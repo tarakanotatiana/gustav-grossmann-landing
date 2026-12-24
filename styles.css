@@ -601,7 +601,7 @@ body.modal-open{overflow:hidden}
   .menu-heading p{font:600 22px/28px Lora,serif;max-width:947px}
   .menu-carousel{height:auto;min-height:447px;margin-top:100px;gap:42px;justify-content:center}
   .menu-window{width:min(1364px,calc(100% - 276px));margin:0;overflow:hidden}
-  .menu-track{gap:20px;justify-content:center}
+  .menu-track{gap:20px;justify-content:flex-start}
   .menu-card{flex:0 0 calc((100% - 20px)/2);height:auto;padding:0;gap:15px}
   .menu-card img{width:100%;height:auto;aspect-ratio:377/251;object-fit:cover;border-radius:24px}
   .menu-card .price{font:600 22px/28px Lora,serif;margin:0}
