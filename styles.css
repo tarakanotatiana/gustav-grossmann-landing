@@ -693,3 +693,43 @@ body.modal-open{overflow:hidden}
     white-space:nowrap;
   }
 }
+
+
+/* Mobile reviews: author avatar and name sit together at the bottom of each card. */
+@media(max-width:700px){
+  .mobile-review-list article{
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+  }
+  .mobile-review-list article>p{
+    font:400 15px/22px "PT Sans",sans-serif;
+    margin:0 0 12px;
+  }
+  .mobile-review-author{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:42px;
+    margin-top:auto;
+  }
+  .mobile-review-author img{
+    display:block;
+    width:42px;
+    height:42px;
+    flex:0 0 42px;
+    border-radius:50%;
+    object-fit:cover;
+    object-position:center 24%;
+  }
+  .mobile-review-author b{
+    display:block;
+    font:700 14px/20px "PT Sans",sans-serif;
+  }
+  .mobile-review-author small{
+    display:block;
+    color:var(--muted);
+    font:400 12px/17px "PT Sans",sans-serif;
+  }
+}
