@@ -155,7 +155,7 @@
   lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(lightbox); });
 
   // The static GitHub Pages site has no booking API: prepare a real email instead of pretending the form was sent.
-  $('form').forEach(form => form.addEventListener('submit', event => {
+  $$('form').forEach(form => form.addEventListener('submit', event => {
     event.preventDefault();
     if (!form.reportValidity()) return;
     const values = [...new FormData(form).entries()].map(([key, value]) => key + ': ' + value);
