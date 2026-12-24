@@ -508,6 +508,7 @@ body.modal-open{overflow:hidden}
   padding:14px 18px;gap:8px 22px;
   box-shadow:0 10px 24px #3b261d1a;
  }
+ .mobile-anchor.is-open{position:sticky;top:82px;z-index:29;margin-bottom:12px}
  .mobile-anchor.is-open a{padding:5px 2px;line-height:1.35}
  .mobile-section[id]{scroll-margin-top:104px}
 }
