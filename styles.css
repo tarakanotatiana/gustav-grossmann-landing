@@ -388,3 +388,6 @@ body.modal-open{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .hero-photo .hero-slide,.history-slide{transition:none;transform:none}
 }
+
+.desktop-footer:hover{background:#96543f}
+@media(max-width:700px){.mobile-footer{transition:background .25s}.mobile-footer:hover{background:#96543f}}
