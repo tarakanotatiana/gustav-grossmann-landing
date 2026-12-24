@@ -410,3 +410,7 @@ body.modal-open{overflow:hidden}
 
 .mobile-contact-card a,.mobile-contact-card p{transition:color .2s}
 .mobile-contact-card a:hover,.mobile-contact-card a:focus-visible,.mobile-contact-card .contact-hover:hover{color:var(--mustard)}
+
+/* Keep the longer Figma menu descriptions within the 392px carousel cards. */
+.menu-card{gap:5px}
+.menu-card h3{min-height:28px}
