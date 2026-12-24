@@ -8,10 +8,14 @@
   mobileToggle?.addEventListener('click', () => {
     const open = mobileToggle.getAttribute('aria-expanded') !== 'true';
     mobileToggle.setAttribute('aria-expanded', String(open));
-    mobileNav?.classList.toggle('is-open', open);
+    if (mobileNav) {
+      mobileNav.hidden = !open;
+      mobileNav.classList.toggle('is-open', open);
+    }
   });
-  $$('.mobile-anchor a').forEach(link => link.addEventListener('click', () => {
+  $('.mobile-anchor a').forEach(link => link.addEventListener('click', () => {
     mobileNav?.classList.remove('is-open');
+    if (mobileNav) mobileNav.hidden = true;
     mobileToggle?.setAttribute('aria-expanded', 'false');
   }));
 
