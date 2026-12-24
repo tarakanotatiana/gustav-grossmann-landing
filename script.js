@@ -56,19 +56,45 @@
 
   // Product carousel: keyboard and button controls.
   const track = $('.menu-track');
+  const menuWindow = $('.menu-window');
   let carouselIndex = 0;
-  const moveCarousel = direction => {
+  let carouselTimer = null;
+  const carouselMetrics = () => {
+    const cards = track ? $('.menu-card', track) : [];
+    const gap = track ? parseFloat(getComputedStyle(track).gap || 0) : 0;
+    const step = cards[0] ? cards[0].getBoundingClientRect().width + gap : 0;
+    const visible = step && menuWindow ? Math.max(1, Math.floor((menuWindow.clientWidth + gap) / step)) : 1;
+    return { cards, step, max: Math.max(0, cards.length - visible) };
+  };
+  const renderCarousel = () => {
     if (!track) return;
-    const cards = $$('.menu-card', track);
-    const max = Math.max(0, cards.length - 2);
-    carouselIndex = Math.max(0, Math.min(max, carouselIndex + direction));
-    const step = cards[0] ? cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : 0;
+    const { step, max } = carouselMetrics();
+    carouselIndex = Math.min(carouselIndex, max);
     track.style.transform = 'translateX(' + (-carouselIndex * step) + 'px)';
     $('.menu-prev')?.toggleAttribute('disabled', carouselIndex === 0);
     $('.menu-next')?.toggleAttribute('disabled', carouselIndex === max);
   };
-  $('.menu-prev')?.addEventListener('click', () => moveCarousel(-1));
-  $('.menu-next')?.addEventListener('click', () => moveCarousel(1));
+  const moveCarousel = direction => {
+    if (!track) return;
+    const { max } = carouselMetrics();
+    carouselIndex = carouselIndex >= max && direction > 0 ? 0 : Math.max(0, Math.min(max, carouselIndex + direction));
+    renderCarousel();
+  };
+  const stopCarouselAutoplay = () => { if (carouselTimer) window.clearInterval(carouselTimer); carouselTimer = null; };
+  const startCarouselAutoplay = () => {
+    if (!track || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    stopCarouselAutoplay();
+    carouselTimer = window.setInterval(() => moveCarousel(1), 4500);
+  };
+  $('.menu-prev')?.addEventListener('click', () => { moveCarousel(-1); startCarouselAutoplay(); });
+  $('.menu-next')?.addEventListener('click', () => { moveCarousel(1); startCarouselAutoplay(); });
+  menuWindow?.addEventListener('mouseenter', stopCarouselAutoplay);
+  menuWindow?.addEventListener('mouseleave', startCarouselAutoplay);
+  menuWindow?.addEventListener('focusin', stopCarouselAutoplay);
+  menuWindow?.addEventListener('focusout', startCarouselAutoplay);
+  window.addEventListener('resize', renderCarousel);
+  renderCarousel();
+  startCarouselAutoplay();
 
   // Gallery lightbox.
   const lightbox = $('#lightbox');
