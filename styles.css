@@ -1,4 +1,4 @@
-:root{--paper:#f7f0e5;--surface:#fbf7f0;--ink:#4a3025;--head:#3b261d;--rust:#8b4435;--brown:#754333;--line:#d9c7b1;--muted:#c8b8a7;--desktop-width:1904px}
+:root{--paper:#f7f0e5;--surface:#fbf7f0;--ink:#4a3025;--head:#3b261d;--rust:#8b4435;--brown:#4a3025;--brown-hover:#3b261d;--mustard:#c6a05f;--line:#d9c7b1;--muted:#c8b8a7;--desktop-width:1904px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;background:var(--paper);color:var(--head);font:20px/1.5 "PT Sans",sans-serif}
@@ -112,7 +112,7 @@ button{cursor:pointer}
 .contact-card h3{font:600 48px/56px Lora,serif;margin:0 0 4px;white-space:nowrap}
 .contact-line{display:flex;align-items:center;gap:20px;font:400 18px/24px "PT Sans",sans-serif;white-space:nowrap}
 .contact-line svg{width:36px;height:36px;flex:0 0 36px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.contact-line a{text-decoration:none}
+.contact-line a{text-decoration:none}.contact-line a,.contact-line .contact-hover{transition:color .2s}.contact-line a:hover,.contact-line a:focus-visible,.contact-line .contact-hover:hover{color:var(--mustard)}
 .contact-line a:hover{text-decoration:underline}
 .map-frame,.mobile-map{position:relative;overflow:hidden;border-radius:16px;min-height:588px}
 .map-frame>a,.mobile-map>a{position:absolute;left:10px;z-index:2;color:#555;font-size:12px;text-decoration:none}
@@ -125,10 +125,10 @@ button{cursor:pointer}
 .footer-content h2{font:600 22px/28px Lora,serif;margin:0}
 .footer-content>p{font:400 20px/30px "PT Sans",sans-serif;margin:0}
 .social-links{display:flex;align-items:center;justify-content:center;gap:42px;margin:10px 0}
-.social-links a{width:48px;height:48px;display:grid;place-items:center;transition:transform .2s}
+.social-links a{width:48px;height:48px;border:2px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:transform .2s,color .2s}
 .social-links a:hover{transform:translateY(-4px)}
-.social-links svg{width:48px;height:48px;fill:var(--surface);stroke:var(--surface);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.social-links a:last-child svg{fill:none;stroke-width:2}
+.social-links svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.social-links a:first-child svg{fill:currentColor;stroke:none}
+.social-links a:last-child svg{fill:none;stroke-width:1.8}
 .footer-content .copyright{font-size:20px}
 .back-to-top{position:absolute;right:6.2%;top:56px;width:96px;height:96px}
 .back-to-top svg{width:100%;height:100%;fill:none;stroke:var(--surface);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
@@ -340,12 +340,12 @@ body.modal-open{overflow:hidden}
 .souvenir-grid figure:hover:after,.souvenir-grid figure:hover figcaption{opacity:1}
 .souvenir-grid figure:hover figcaption{transform:none}
 .review-card{transition:background .25s,transform .25s,box-shadow .25s}
-.review-card:hover{background:#96543f;transform:translateY(-4px);box-shadow:0 14px 28px #3b261d20}
+.review-card:hover{background:var(--brown-hover);transform:translateY(-4px);box-shadow:0 14px 28px #3b261d20}
 .contact-card{transition:background .25s,transform .25s,box-shadow .25s}
-.contact-card:hover{background:#96543f;transform:translateY(-3px);box-shadow:0 12px 26px #3b261d20}
+.contact-card:hover{background:var(--brown-hover);transform:translateY(-3px);box-shadow:0 12px 26px #3b261d20}
 .desktop-footer{transition:background .25s}
-.footer-content .social-links a:hover{color:#e8c6a9}
-.footer-content .social-links a:hover svg{fill:#e8c6a9;stroke:#e8c6a9}
+.footer-content .social-links a:hover{color:var(--mustard)}
+.footer-content .social-links a:hover svg{fill:currentColor;stroke:currentColor}
 .menu-card img{transition:transform .45s,box-shadow .45s}
 .menu-card:hover img{transform:scale(1.045);box-shadow:0 12px 24px #3b261d24}
 .menu-card{overflow:hidden}
@@ -389,5 +389,21 @@ body.modal-open{overflow:hidden}
  .hero-photo .hero-slide,.history-slide{transition:none;transform:none}
 }
 
-.desktop-footer:hover{background:#96543f}
-@media(max-width:700px){.mobile-footer{transition:background .25s}.mobile-footer:hover{background:#96543f}}
+.desktop-footer:hover{background:var(--brown)}
+@media(max-width:700px){.mobile-footer{transition:background .25s}.mobile-footer:hover{background:var(--brown)}}
+
+/* Figma color styles: 9 default, 10 hover, 6 mustard interaction. */
+.review-card,.contact-card,.desktop-footer,.mobile-footer{background:var(--brown)}
+.review-card:hover,.contact-card:hover{background:var(--brown-hover)}
+.contact-card .contact-line a:hover,.contact-card .contact-line a:focus-visible,.contact-card .contact-hover:hover{color:var(--mustard)}
+.souvenir-grid figure{display:flex;align-items:center;justify-content:center;text-align:center}
+.souvenir-grid figure:after{opacity:1;background:linear-gradient(180deg,#160d0940 0%,#160d0980 100%)}
+.souvenir-grid figure figcaption{left:8%;right:8%;top:50%;bottom:auto;transform:translateY(-50%);opacity:1;text-align:center;font:600 24px/1.35 Lora,serif;text-shadow:0 2px 8px #0009}
+.souvenir-grid figure:hover figcaption{transform:translateY(-50%)}
+.mobile-footer .social-links a{border:2px solid currentColor;border-radius:50%}
+.mobile-footer .social-links svg{width:20px;height:20px}
+@media(max-width:700px){
+ .mobile-footer .social-links a{width:36px;height:36px}
+ .mobile-footer .social-links svg{width:18px;height:18px}
+ .souvenir-grid figure figcaption{font-size:16px}
+}
