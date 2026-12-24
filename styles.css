@@ -436,3 +436,9 @@ body.modal-open{overflow:hidden}
 .hero-caption{position:absolute;right:0;bottom:3.6%;margin:0}
 @media(max-width:1499px) and (min-width:701px){.hero-caption{width:42%;bottom:3.6%}}
 @media(max-width:700px){.hero-button{position:relative;left:auto;bottom:auto;margin-top:24px}.hero-caption{position:static}}
+
+/* Social icon states: Telegram plane stays solid; website globe stays outline. */
+.social-links a:nth-child(2) svg{fill:currentColor;stroke:none}
+.footer-content .social-links a:nth-child(2):hover svg{fill:currentColor;stroke:none}
+.social-links a:last-child svg,
+.footer-content .social-links a:last-child:hover svg{fill:none!important;stroke:currentColor}
