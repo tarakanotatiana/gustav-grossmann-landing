@@ -442,3 +442,48 @@ body.modal-open{overflow:hidden}
 .footer-content .social-links a:nth-child(2):hover svg{fill:currentColor;stroke:none}
 .social-links a:last-child svg,
 .footer-content .social-links a:last-child:hover svg{fill:none!important;stroke:currentColor}
+
+
+/* Mobile hero: match the mobile Figma composition; desktop remains unchanged. */
+@media(max-width:700px){
+ .mobile-hero{
+  height:auto;min-height:0;padding:0 30px 28px;
+  display:flex;flex-direction:column;align-items:center;position:relative;
+ }
+ .mobile-hero-slides{
+  position:relative;inset:auto;z-index:0;display:block;
+  width:calc(100% + 60px);height:285px;flex:0 0 285px;
+  margin:0 -30px;overflow:hidden;
+  border-radius:0 0 48px 48px;
+ }
+ .mobile-hero-slides .hero-slide{border-radius:0 0 48px 48px}
+ .mobile-hero:after{
+  content:"";position:absolute;z-index:1;pointer-events:none;
+  top:0;left:0;right:0;height:285px;bottom:auto;
+  border-radius:0 0 48px 48px;
+  background:linear-gradient(180deg,#0002 0%,#0005 100%);
+ }
+ .mobile-hero-copy{display:contents}
+ .mobile-hero h1{
+  position:absolute;z-index:2;top:20px;left:12px;right:12px;
+  width:auto;margin:0;text-align:center;
+  font:700 34px/1.12 Lora,serif;color:var(--surface);
+  text-shadow:0 1px 5px #0007;
+ }
+ .mobile-hero-copy p:first-of-type{
+  order:1;position:relative;z-index:2;width:100%;
+  margin:22px 0 0;text-align:center;
+  color:var(--head);text-shadow:none;
+  font:400 18px/1.5 "PT Sans",sans-serif;
+ }
+ .mobile-hero-copy p:last-of-type{
+  position:absolute;z-index:2;top:213px;left:30px;right:30px;
+  width:auto;margin:0;text-align:center;
+  color:var(--surface);text-shadow:0 1px 5px #0008;
+  font:600 20px/1.3 Lora,serif;letter-spacing:0;text-transform:none;
+ }
+ .mobile-hero>.primary-button{
+  order:2;position:relative;z-index:2;
+  width:248px;margin:22px auto 0;flex:none;
+ }
+}
