@@ -12,17 +12,17 @@ button{cursor:pointer}
 .desktop-header{height:120px;padding:36px 7.35% 36px;display:flex;align-items:center;gap:0;position:absolute;top:0;left:0;right:0;z-index:20}
 .brand{width:118px;height:48px;display:block;flex:0 0 118px}
 .brand img{width:118px;height:48px;object-fit:contain}
-.desktop-nav{margin-left:auto;display:flex;align-items:center;gap:18px;white-space:nowrap}
+.desktop-nav{margin-left:159px;flex:0 0 810px;display:flex;align-items:center;gap:18px;white-space:nowrap}
 .desktop-nav a{text-decoration:none;text-transform:lowercase;font-size:20px;font-weight:700;line-height:30px;transition:color .2s}
 .desktop-nav a:hover{color:var(--rust)}
 .primary-button{border:0;background:var(--rust);color:var(--surface);border-radius:10px;padding:10px 20px;font:700 16px/20px "PT Sans",sans-serif;min-height:40px;transition:background .2s,transform .2s,box-shadow .2s}
 .primary-button:hover{background:#713729;box-shadow:0 7px 18px #3b261d24;transform:translateY(-1px)}
 .primary-button:active{transform:translateY(0)}
-.header-book{margin-left:38px;min-width:257px;height:40px}
+.header-book{margin-left:296px;flex:0 0 257px;min-width:257px;height:40px}
 .hero-desktop{height:784px;position:relative;padding-top:120px}
 .hero-photo{position:absolute;left:0;top:120px;width:100%;height:664px;overflow:hidden;border-radius:0 0 84px 84px;background:#574332 url("assets/a31c9a99004746f56a67aabc61c4e7b9a9f548fe.webp") center 48%/cover no-repeat}
 .hero-photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0002,#0005)}
-.hero-copy{position:relative;z-index:1;width:86.15%;height:664px;margin:0 auto;padding-top:84px;display:flex;align-items:flex-start;gap:9.2%;color:var(--surface)}
+.hero-copy{position:relative;z-index:1;width:86.15%;height:664px;margin:0 auto;padding-top:84px;display:flex;align-items:flex-start;gap:189px;color:var(--surface)}
 .hero-main{width:672px;flex:0 0 672px;display:flex;flex-direction:column;align-items:flex-start;gap:70px}
 .hero-main h1{font:700 64px/72px Lora,serif;margin:0}
 .hero-main>p{font:600 28px/36px Lora,serif;margin:0;max-width:672px}
@@ -102,7 +102,7 @@ button{cursor:pointer}
 .booking-tile span{position:absolute;z-index:1;left:0;right:0;bottom:50px;font:600 48px/56px Lora,serif}
 .booking-tile:hover img{transform:scale(1.035)}
 .booking-tile:hover:after{background:linear-gradient(#0002,#0007)}
-.contacts-desktop{position:relative;width:86.15%;height:588px;margin:288px auto 0;display:grid;grid-template-columns:810px 698px;gap:132px}
+.contacts-desktop{position:relative;width:86.15%;height:588px;margin:288px auto 0;display:grid;grid-template-columns:810px 698px;gap:20px}
 .contact-copy{display:flex;flex-direction:column;gap:40px}
 .contact-heading{width:810px}
 .contact-heading h2{font-size:64px;line-height:72px;margin-bottom:40px}
@@ -155,9 +155,9 @@ button{cursor:pointer}
  .desktop-site{width:100%;min-height:0}
  .desktop-header{height:clamp(74px,6.25vw,120px);padding:0 4%;gap:20px}
  .brand,.brand img{width:clamp(74px,6.15vw,118px);height:auto;flex-basis:clamp(74px,6.15vw,118px)}
- .desktop-nav{gap:clamp(7px,1vw,18px)}
+ .desktop-nav{margin-left:auto;flex:0 1 auto;gap:clamp(7px,1vw,18px)}
  .desktop-nav a{font-size:clamp(11px,1.05vw,16px)}
- .header-book{margin-left:8px;min-width:0;padding:8px 14px;font-size:13px}
+ .header-book{margin-left:8px;flex:0 1 auto;min-width:0;padding:8px 14px;font-size:13px}
  .hero-desktop{height:auto;aspect-ratio:1904/784;padding-top:6.3%}
  .hero-photo{top:6.3%;height:84.7%;border-radius:0 0 4.4vw 4.4vw}
  .hero-copy{height:84.7%;padding-top:4.4%;gap:9.2%}
