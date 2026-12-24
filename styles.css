@@ -276,11 +276,11 @@ button{cursor:pointer}
  .mobile-souvenir-images img{width:232px;height:158px;object-fit:cover;border-radius:20px}
  .mobile-reviews{padding-top:100px}
  .mobile-review-list{display:flex;flex-direction:column;gap:16px;margin-top:22px}
- .mobile-review-list article{background:var(--brown);color:var(--paper);border-radius:26px;padding:22px 18px;display:flex;align-items:flex-start;gap:14px}
+ .mobile-review-list article{background:var(--brown);color:var(--paper);border-radius:26px;padding:22px 18px;display:flex;align-items:flex-start;gap:14px;transition:background-color .2s ease}\n .mobile-review-list article:active{background:var(--brown-hover)}\n .mobile-review-list article:focus-visible{outline:2px solid var(--mustard);outline-offset:3px}
  .mobile-review-list img{width:48px;height:48px;flex:0 0 48px;border-radius:50%;object-fit:cover;object-position:center 24%}
  .mobile-review-list p{font:400 15px/22px "PT Sans",sans-serif;margin:0 0 10px}
  .mobile-review-list b{font:700 14px/20px "PT Sans",sans-serif}
- .mobile-review-list small{display:block;color:var(--muted);font-size:12px}
+ .mobile-review-list small{display:block;color:var(--muted);font-size:12px;transition:color .2s ease}\n .mobile-review-list article:active small{color:var(--mustard)}
  .mobile-booking{padding-top:100px}
  .mobile-booking>p{margin-top:-6px}
  .mobile-form{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px 16px;margin-top:20px;display:flex;flex-direction:column;gap:14px}
