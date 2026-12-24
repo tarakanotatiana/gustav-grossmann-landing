@@ -15,7 +15,7 @@ button{cursor:pointer}
 .desktop-nav{margin-left:159px;flex:0 0 810px;display:flex;align-items:center;gap:18px;white-space:nowrap}
 .desktop-nav a{text-decoration:none;text-transform:lowercase;font-size:20px;font-weight:700;line-height:30px;transition:color .2s}
 .desktop-nav a:hover{color:var(--rust)}
-.primary-button{border:0;background:var(--rust);color:var(--surface);border-radius:10px;padding:10px 20px;font:700 16px/20px "PT Sans",sans-serif;min-height:40px;transition:background .2s,transform .2s,box-shadow .2s}
+.primary-button{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border:0;background:var(--rust);color:var(--surface);border-radius:10px;padding:10px 20px;font:700 16px/20px "PT Sans",sans-serif;min-height:40px;transition:background .2s,transform .2s,box-shadow .2s}
 .primary-button:hover{background:#713729;box-shadow:0 7px 18px #3b261d24;transform:translateY(-1px)}
 .primary-button:active{transform:translateY(0)}
 .header-book{margin-left:296px;flex:0 0 257px;min-width:257px;height:40px}
