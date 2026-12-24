@@ -1,1 +1,131 @@
-const toggle=document.querySelector('.toggle');const nav=document.querySelector('nav');toggle?.addEventListener('click',()=>{const opened=toggle.getAttribute('aria-expanded')!=='true';toggle.setAttribute('aria-expanded',String(opened));nav.classList.toggle('open',opened);toggle.textContent=opened?'×':'☰'});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');toggle?.setAttribute('aria-expanded','false');if(toggle)toggle.textContent='☰'}));document.querySelectorAll('form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;form.querySelector('output').textContent='Спасибо! Форма заполнена. Мы свяжемся с вами по указанному телефону.';form.reset()}));const dt=document.querySelector('input[type="datetime-local"]');if(dt){const d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());dt.min=d.toISOString().slice(0,16)}
+(() => {
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+  // Desktop/mobile navigation anchors.
+  const mobileToggle = $('.mobile-menu-toggle');
+  const mobileNav = $('.mobile-anchor');
+  mobileToggle?.addEventListener('click', () => {
+    const open = mobileToggle.getAttribute('aria-expanded') !== 'true';
+    mobileToggle.setAttribute('aria-expanded', String(open));
+    mobileNav?.classList.toggle('is-open', open);
+  });
+  $$('.mobile-anchor a').forEach(link => link.addEventListener('click', () => {
+    mobileNav?.classList.remove('is-open');
+    mobileToggle?.setAttribute('aria-expanded', 'false');
+  }));
+
+  // Dialogs for booking and marzipan orders.
+  let lastFocus = null;
+  const openModal = id => {
+    const modal = document.getElementById(id);
+    if (!modal) return;
+    lastFocus = document.activeElement;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    $('.modal-close', modal)?.focus();
+  };
+  const closeModal = modal => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (!$('.modal-backdrop.open')) document.body.classList.remove('modal-open');
+    lastFocus?.focus?.();
+  };
+  $$('[data-open-modal]').forEach(button => button.addEventListener('click', () => openModal(button.dataset.openModal)));
+  $$('.modal-close').forEach(button => button.addEventListener('click', () => closeModal(button.closest('.modal-backdrop'))));
+  $$('.modal-backdrop').forEach(modal => {
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(modal); });
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const modal = $('.modal-backdrop.open');
+      if (modal) closeModal(modal);
+      const lightbox = $('#lightbox.open');
+      if (lightbox) closeLightbox(lightbox);
+    }
+    const modal = $('.modal-backdrop.open');
+    if (event.key === 'Tab' && modal) {
+      const focusable = $$('button,input,select,textarea,a[href]', modal).filter(el => !el.disabled);
+      if (!focusable.length) return;
+      const first = focusable[0], last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    }
+  });
+
+  // Product carousel: keyboard and button controls.
+  const track = $('.menu-track');
+  let carouselIndex = 0;
+  const moveCarousel = direction => {
+    if (!track) return;
+    const cards = $$('.menu-card', track);
+    const max = Math.max(0, cards.length - 2);
+    carouselIndex = Math.max(0, Math.min(max, carouselIndex + direction));
+    const step = cards[0] ? cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).gap || 0) : 0;
+    track.style.transform = 'translateX(' + (-carouselIndex * step) + 'px)';
+    $('.menu-prev')?.toggleAttribute('disabled', carouselIndex === 0);
+    $('.menu-next')?.toggleAttribute('disabled', carouselIndex === max);
+  };
+  $('.menu-prev')?.addEventListener('click', () => moveCarousel(-1));
+  $('.menu-next')?.addEventListener('click', () => moveCarousel(1));
+
+  // Gallery lightbox.
+  const lightbox = $('#lightbox');
+  const lightboxImage = $('img', lightbox || document);
+  const closeLightbox = modal => {
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    if (lightboxImage) lightboxImage.src = '';
+  };
+  $$('.gallery-grid img, .mobile-gallery img, .mobile-gallery-feature img').forEach(img => {
+    img.tabIndex = 0;
+    img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', 'Открыть фотографию: ' + (img.alt || 'галерея'));
+    const open = () => {
+      if (!lightbox || !lightboxImage) return;
+      lightboxImage.src = img.src;
+      lightboxImage.alt = img.alt;
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+    };
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); open(); } });
+  });
+  $('.lightbox-close')?.addEventListener('click', () => closeLightbox(lightbox));
+  lightbox?.addEventListener('click', event => { if (event.target === lightbox) closeLightbox(lightbox); });
+
+  // Client-side validation feedback. This static site has no connected booking backend.
+  const formMessage = 'Форма заполнена. Для отправки заявки позвоните нам по номеру +7 (4012) 33-50-60 или напишите на alteshaus12@gmail.com.';
+  $$('form').forEach(form => form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const output = $('output', form);
+    if (output) output.textContent = formMessage;
+  }));
+
+  // Prevent selecting a booking date/time in the past.
+  const datetime = $('input[name="datetime"]');
+  if (datetime) {
+    const now = new Date();
+    now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+    datetime.min = now.toISOString().slice(0, 16);
+  }
+  const date = $('input[name="date"]');
+  if (date) {
+    const today = new Date();
+    date.min = [today.getFullYear(), String(today.getMonth() + 1).padStart(2, '0'), String(today.getDate()).padStart(2, '0')].join('-');
+  }
+
+  // Subtle section entrance motion, respecting reduced-motion preferences.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const sections = $$('.history-desktop,.menu-desktop,.gallery-desktop,.antiques-desktop,.souvenirs-desktop,.reviews-desktop,.booking-desktop,.contacts-desktop,.mobile-section');
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    }), { threshold: 0.08 });
+    sections.forEach(section => { section.classList.add('will-reveal'); observer.observe(section); });
+  }
+})();
