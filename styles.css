@@ -529,3 +529,19 @@ body.modal-open{overflow:hidden}
  .mobile-map{position:relative;width:100%;height:340px;min-height:340px;overflow:hidden;border-radius:18px}
  .mobile-map iframe{position:absolute;inset:0;display:block;width:100%;height:100%;min-height:0!important;border:0}
 }
+
+/* Mobile contact icons: 36×36 centered frames with Figma-sized vector artwork. */
+@media(max-width:700px){
+  .mobile-contact-card .contact-line{align-items:center}
+  .mobile-contact-card .contact-line svg{
+    width:36px;height:36px;flex:0 0 36px;
+    display:block;margin:auto;
+  }
+  /* Phone 28×28 and envelope 28×22 already match their SVG path bounds. */
+  .mobile-contact-card .contact-line:nth-of-type(3) svg{
+    transform:scaleY(.9333);transform-origin:center;
+  }
+  .mobile-contact-card .contact-line:nth-of-type(4) svg{
+    transform:scale(1.077);transform-origin:center;
+  }
+}
