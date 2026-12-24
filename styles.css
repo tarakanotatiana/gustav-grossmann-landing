@@ -407,3 +407,6 @@ body.modal-open{overflow:hidden}
  .mobile-footer .social-links svg{width:18px;height:18px}
  .souvenir-grid figure figcaption{font-size:16px}
 }
+
+.mobile-contact-card a,.mobile-contact-card p{transition:color .2s}
+.mobile-contact-card a:hover,.mobile-contact-card a:focus-visible,.mobile-contact-card .contact-hover:hover{color:var(--mustard)}
