@@ -13,7 +13,7 @@
       mobileNav.classList.toggle('is-open', open);
     }
   });
-  $('.mobile-anchor a').forEach(link => link.addEventListener('click', event => {
+  $($$'.mobile-anchor a').forEach(link => link.addEventListener('click', event => {
     const target = document.querySelector(link.getAttribute('href'));
     if (!target) return;
     event.preventDefault();
