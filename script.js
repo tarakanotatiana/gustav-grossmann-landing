@@ -56,7 +56,7 @@
 
   // Timed hero and history image sequences.
   const startImageSequence = (root, selector, delay, onChange) => {
-    const slides = $(selector, root);
+    const slides = $$(selector, root);
     if (slides.length < 2) return;
     let index = slides.findIndex(slide => slide.classList.contains('is-active'));
     if (index < 0) index = 0;
@@ -91,7 +91,7 @@
   let carouselIndex = 0;
   let carouselTimer = null;
   const carouselMetrics = () => {
-    const cards = track ? $('.menu-card', track) : [];
+    const cards = track ? $$('.menu-card', track) : [];
     const gap = track ? parseFloat(getComputedStyle(track).gap || 0) : 0;
     const step = cards[0] ? cards[0].getBoundingClientRect().width + gap : 0;
     const visible = step && menuWindow ? Math.max(1, Math.floor((menuWindow.clientWidth + gap) / step)) : 1;
