@@ -733,3 +733,28 @@ body.modal-open{overflow:hidden}
     font:400 12px/17px "PT Sans",sans-serif;
   }
 }
+
+
+@media(max-width:700px){
+  .mobile-back-to-top{
+    display:flex;
+    width:64px;
+    height:64px;
+    margin:40px auto 0;
+    align-items:center;
+    justify-content:center;
+    color:var(--brown);
+    text-decoration:none;
+  }
+  .mobile-back-to-top svg{
+    display:block;
+    width:64px;
+    height:64px;
+    fill:none;
+    stroke:currentColor;
+    stroke-width:3.5;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+  }
+  html{scroll-behavior:smooth}
+}
