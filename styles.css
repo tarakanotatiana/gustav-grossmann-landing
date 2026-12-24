@@ -489,3 +489,10 @@ body.modal-open{overflow:hidden}
   width:248px;margin:22px auto 0;flex:none;
  }
 }
+
+
+/* Mobile navigation: smooth anchor jumps with a small top breathing space. */
+@media(max-width:700px){
+ html{scroll-behavior:smooth}
+ .mobile-section[id]{scroll-margin-top:16px}
+}
